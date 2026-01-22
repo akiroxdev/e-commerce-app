@@ -8,6 +8,7 @@ import { functions, inngest } from './config/inggest.js';
 import { ENV } from './config/env.js';
 import { connectDB } from './config/db.js';
 
+import adminRouter from './routes/admin.route.js';
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(clerkMiddleware())
 // req.auth
 
 app.use('/api/inngest', serve( {client: inngest, functions}))
+app.use('/api/admiin', adminRouter)
 
 
 app.get('/api/hello', (req, res) => {
