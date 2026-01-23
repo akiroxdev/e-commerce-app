@@ -115,7 +115,8 @@ export const addToWishlist = async (req, res) => {
 
 export const getWishlist = async (req, res) => {
     try {
-        res.status.json({ wishlist: req.user.wishlist });
+        const user = await User.findById(req.user._id).populate('wishlist');
+        res.status.json({ wishlist: user.wishlist });
     } catch (error) {
         console.error('Error fetching wishlist:', error);
         res.status(500).json({ message: 'Server error while fetching wishlist' });
