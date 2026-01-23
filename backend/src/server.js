@@ -9,6 +9,7 @@ import { ENV } from './config/env.js';
 import { connectDB } from './config/db.js';
 
 import adminRouter from './routes/admin.route.js';
+import userRouter from './routes/user.route.js';
 
 const app = express();
 
@@ -21,7 +22,10 @@ app.use(clerkMiddleware())
 // req.auth
 
 app.use('/api/inngest', serve( {client: inngest, functions}))
-app.use('/api/admiin', adminRouter)
+
+
+app.use('/api/admin', adminRouter)
+app.use('/api/users', userRouter)
 
 
 app.get('/api/hello', (req, res) => {
