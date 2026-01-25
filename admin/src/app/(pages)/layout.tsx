@@ -1,11 +1,11 @@
 'use client'
 import React, { useEffect } from 'react'
-import { useAuth } from '@clerk/nextjs'
+import { SignOutButton, useAuth } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 
 
 
-export default function PagesLayout(
+export default function DashboardLayout(
     { children } : Readonly<{ children: React.ReactNode }>) {
 
 
@@ -15,9 +15,19 @@ export default function PagesLayout(
 
         useEffect(() => {
             if(!isSignedIn) {
-                router.push('/')
+                router.push('/login')
             }
         },[isSignedIn])
 
-        return <>{children}</>
+        return (
+        <div>
+            <nav>navbar
+                <div>
+                    <SignOutButton />
+                </div>
+            </nav>
+            <aside>sidebar</aside>
+
+            {children}
+            </div>)
     }

@@ -1,9 +1,21 @@
-import React from 'react'
+"use client"
+import { useAuth } from '@clerk/nextjs'
+import { useRouter } from 'next/navigation'
+import React, { useEffect } from 'react'
 
 const App = () => {
-  return (
-    <div>App</div>
-  )
+
+  const { isSignedIn } = useAuth()
+
+  const router = useRouter()
+
+  useEffect(() => {
+    if(isSignedIn) {
+      router.push('/admin')
+    }
+  },[isSignedIn])
+
+  return null
 }
 
 export default App
