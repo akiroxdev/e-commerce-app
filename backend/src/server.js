@@ -11,6 +11,8 @@ import { connectDB } from './config/db.js';
 import adminRouter from './routes/admin.route.js';
 import userRouter from './routes/user.route.js';
 import orderRouter from './routes/order.route.js';
+import reviewRouter from './routes/review.route.js';
+import productRouter from './routes/product.route.js';
 
 const app = express();
 
@@ -28,6 +30,8 @@ app.use('/api/inngest', serve( {client: inngest, functions}))
 app.use('/api/admin', adminRouter)
 app.use('/api/users', userRouter)
 app.use('/api/orders', orderRouter)
+app.use('/api/reviews', reviewRouter)
+app.use('/api/products', productRouter)
 
 
 app.get('/api/hello', (req, res) => {
