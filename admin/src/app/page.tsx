@@ -11,7 +11,7 @@ const App = () => {
 
   useEffect(() => {
     if(isSignedIn) {
-      router.push('/admin')
+      router.push('/dashboard')
     }
   },[isSignedIn])
 
